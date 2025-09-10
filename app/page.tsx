@@ -1,9 +1,5 @@
-import React from 'react'
+import Quiz from '../components/Quiz';
 
-const page = () => {
-  return (
-    <div>Welcome Back to the Work</div>
-  )
+export default function Home() {
+  return <Quiz />;
 }
-
-export default page
