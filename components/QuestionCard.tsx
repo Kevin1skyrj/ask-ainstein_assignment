@@ -55,18 +55,18 @@ export default function QuestionCard({
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             onClick={() => onOptionSelect(index)}
-            className={`w-full min-h-[52px] p-4 text-left rounded-xl border-2 transition-all duration-200 focus-ring ${
+            className={`w-full min-h-[52px] p-4 text-left rounded-xl border-2 transition-all duration-200 focus:outline-none ${
               selectedOption === index
-                ? 'border-blue-500 bg-blue-50 text-blue-900 shadow-md'
-                : 'border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:shadow-sm'
+                ? 'border-blue-500 bg-blue-50 text-blue-900 shadow-lg ring-2 ring-blue-200'
+                : 'border-gray-200 bg-white text-gray-700 hover:border-blue-300 hover:shadow-md hover:bg-gray-50'
             }`}
             aria-label={`Option ${index + 1}: ${option}`}
           >
             <div className="flex items-center">
-              <div className={`w-6 h-6 rounded-full border-2 mr-4 flex items-center justify-center ${
+              <div className={`w-6 h-6 rounded-full border-2 mr-4 flex items-center justify-center transition-all duration-200 ${
                 selectedOption === index
-                  ? 'border-blue-500 bg-blue-500'
-                  : 'border-gray-300'
+                  ? 'border-blue-500 bg-blue-500 shadow-md'
+                  : 'border-gray-300 hover:border-blue-300'
               }`}>
                 {selectedOption === index && (
                   <motion.div

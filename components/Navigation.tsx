@@ -61,10 +61,10 @@ export default function Navigation({
           <button
             onClick={onPrevious}
             disabled={!canGoPrevious}
-            className={`flex items-center cursor-pointer gap-2 px-4 py-2 rounded-lg font-medium transition-all focus-ring ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all focus:outline-none ${
               canGoPrevious
-                ? 'text-gray-700 hover:bg-gray-100 border border-gray-300'
-                : 'text-gray-400 cursor-not-allowed border border-gray-200'
+                ? 'text-gray-700 hover:bg-gray-100 border border-gray-300 hover:border-gray-400 shadow-sm hover:shadow-md'
+                : 'text-gray-400 cursor-not-allowed border border-gray-200 opacity-60'
             }`}
           >
             <ChevronLeft className="w-4 h-4" />
@@ -74,13 +74,19 @@ export default function Navigation({
           {/* Question Dots */}
           <div className="flex items-center gap-2">
             {Array.from({ length: totalQuestions }, (_, index) => (
-              <div
+              <motion.div
                 key={index}
+                initial={{ scale: 0.8 }}
+                animate={{
+                  scale: index === currentQuestion ? 1.4 : 1,
+                  opacity: index === currentQuestion ? 1 : 0.7
+                }}
+                transition={{ duration: 0.2 }}
                 className={`w-2 h-2 rounded-full transition-all ${
                   index === currentQuestion
-                    ? 'bg-blue-500 scale-125'
+                    ? 'bg-blue-500'
                     : index < currentQuestion
-                    ? 'bg-green-500'
+                    ? 'bg-emerald-500'
                     : 'bg-gray-300'
                 }`}
               />
@@ -93,10 +99,10 @@ export default function Navigation({
               whileHover={allQuestionsAnswered ? { scale: 1.05 } : {}}
               whileTap={allQuestionsAnswered ? { scale: 0.95 } : {}}
               onClick={handleSubmitClick}
-              className={`flex items-center cursor-pointer gap-2 px-6 py-2 rounded-lg font-medium transition-all focus-ring ${
+              className={`flex items-center cursor-pointer gap-2 px-6 py-2 rounded-lg font-semibold transition-all focus:outline-none ${
                 allQuestionsAnswered
-                  ? 'bg-green-600 text-white hover:bg-green-700 shadow-md'
-                  : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                  ? 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-lg hover:shadow-xl'
+                  : 'bg-gray-300 text-gray-500 cursor-not-allowed opacity-60'
               }`}
             >
               <Send className="w-4 h-4" />
@@ -106,10 +112,10 @@ export default function Navigation({
             <button
               onClick={onNext}
               disabled={!canGoNext}
-              className={`flex items-center cursor-pointer gap-2 px-4 py-2 rounded-lg font-medium transition-all focus-ring ${
+              className={`flex items-center cursor-pointer gap-2 px-4 py-2 rounded-lg font-medium transition-all focus:outline-none ${
                 canGoNext
-                  ? 'bg-blue-600 text-white hover:bg-blue-700'
-                  : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                  ? 'bg-blue-600 text-white hover:bg-blue-700 shadow-md hover:shadow-lg'
+                  : 'bg-gray-300 text-gray-500 cursor-not-allowed opacity-60'
               }`}
             >
               Next

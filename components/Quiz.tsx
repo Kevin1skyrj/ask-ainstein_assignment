@@ -124,7 +124,7 @@ export default function Quiz() {
             className="text-gray-600 mb-8 leading-relaxed"
           >
             Test your knowledge with our interactive quiz! Answer {questions.length} questions 
-            and see how well you score. Good luck! 🚀
+            and see how well you score. Good luck! 
           </motion.p>
 
           <motion.div
@@ -157,7 +157,7 @@ export default function Quiz() {
             </div>
 
             <motion.button
-              whileHover={{ scale: 1.05 }}
+              whileHover={{ scale: 1.00 }}
               whileTap={{ scale: 0.95 }}
               onClick={handleStart}
               className="w-full cursor-pointer flex items-center justify-center gap-2 px-8 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-lg focus-ring"
