@@ -61,7 +61,7 @@ export default function Navigation({
           <button
             onClick={onPrevious}
             disabled={!canGoPrevious}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all focus-ring ${
+            className={`flex items-center cursor-pointer gap-2 px-4 py-2 rounded-lg font-medium transition-all focus-ring ${
               canGoPrevious
                 ? 'text-gray-700 hover:bg-gray-100 border border-gray-300'
                 : 'text-gray-400 cursor-not-allowed border border-gray-200'
@@ -93,7 +93,7 @@ export default function Navigation({
               whileHover={allQuestionsAnswered ? { scale: 1.05 } : {}}
               whileTap={allQuestionsAnswered ? { scale: 0.95 } : {}}
               onClick={handleSubmitClick}
-              className={`flex items-center gap-2 px-6 py-2 rounded-lg font-medium transition-all focus-ring ${
+              className={`flex items-center cursor-pointer gap-2 px-6 py-2 rounded-lg font-medium transition-all focus-ring ${
                 allQuestionsAnswered
                   ? 'bg-green-600 text-white hover:bg-green-700 shadow-md'
                   : 'bg-gray-300 text-gray-500 cursor-not-allowed'
@@ -106,7 +106,7 @@ export default function Navigation({
             <button
               onClick={onNext}
               disabled={!canGoNext}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg font-medium transition-all focus-ring ${
+              className={`flex items-center cursor-pointer gap-2 px-4 py-2 rounded-lg font-medium transition-all focus-ring ${
                 canGoNext
                   ? 'bg-blue-600 text-white hover:bg-blue-700'
                   : 'bg-gray-300 text-gray-500 cursor-not-allowed'

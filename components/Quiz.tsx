@@ -160,7 +160,7 @@ export default function Quiz() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={handleStart}
-              className="w-full flex items-center justify-center gap-2 px-8 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-lg focus-ring"
+              className="w-full cursor-pointer flex items-center justify-center gap-2 px-8 py-3 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors shadow-lg focus-ring"
             >
               <Play className="w-5 h-5" />
               Start Quiz
