@@ -79,6 +79,7 @@ export default function QuestionCard({
               <span className="font-medium text-base">{option}</span>
             </div>
           </motion.button>
+          
         ))}
       </div>
     </motion.div>
